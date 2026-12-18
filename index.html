@@ -94,9 +94,10 @@ button:disabled{opacity:.4;cursor:default}
     <textarea id="inp" disabled maxlength="1500" placeholder="Что вы скажете Ержану"></textarea>
     <div class="row" style="margin-top:10px">
       <button id="send" disabled>Ответить</button>
+      <button id="mic" style="display:none" disabled>Диктовать</button>
       <button id="finish" disabled>Завершить</button>
     </div>
-    <p class="hint">Ctrl+Enter отправляет ответ.</p>
+    <p class="hint" id="kbdHint">Ctrl+Enter отправляет ответ.</p>
   </div>
   <div class="card" id="doneBox"><div id="done"></div></div>
 </section>
@@ -131,7 +132,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 function bar(){const k=Math.max(0,st.step+1);[...$("steps").children].forEach((x,i)=>x.classList.toggle("on",i<k));$("stepTxt").textContent="Реплика "+k+" из 8";}
 function add(cls,who,text){const d=document.createElement("div");d.className="msg "+cls;const w=document.createElement("span");w.className="who";w.textContent=who;d.append(w,document.createTextNode(text));chat.append(d);chat.scrollTop=chat.scrollHeight;}
 function note(t){const d=document.createElement("div");d.className="note";d.textContent=t;chat.append(d);chat.scrollTop=chat.scrollHeight;}
-function lock(b){st.busy=b;$("send").disabled=b||st.done;inp.disabled=b||st.done;$("finish").disabled=b||st.done||st.step<0;}
+function lock(b){st.busy=b;$("send").disabled=b||st.done;inp.disabled=b||st.done;$("finish").disabled=b||st.done||st.step<0;$("mic").disabled=b||st.done;if(b)stopMic();}
 function redraw(){chat.innerHTML="";st.log.forEach(m=>add(m.r==="e"?"e":"c",m.r==="e"?"Ержан":(name||"Вы"),m.t));bar();}
 function fail(c){$("hello").textContent=ERR[c]||ERR.server_error;$("start").disabled=true;}
 
@@ -189,6 +190,22 @@ async function finishRun(){
   }
   sending=false;
   $("done").textContent="Спасибо! Задание завершено. Если команда Intense не получила ответы, мы свяжемся с вами.";
+}
+// Голосовой ввод (Chrome, Edge, Safari). Где не поддерживается, кнопки нет.
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,recOn=false;
+function stopMic(){if(rec&&recOn){try{rec.stop();}catch(e){}}}
+if(SR){
+  $("mic").style.display="";
+  $("mic").onclick=()=>{
+    if(recOn){stopMic();return;}
+    rec=new SR();rec.lang="ru-RU";rec.continuous=true;rec.interimResults=false;
+    rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){const t=e.results[i][0].transcript.trim();if(t)inp.value=(inp.value?inp.value.replace(/\s+$/,"")+" ":"")+t;}};
+    rec.onstart=()=>{recOn=true;$("mic").textContent="Стоп";};
+    rec.onend=()=>{recOn=false;$("mic").textContent="Диктовать";};
+    rec.onerror=e=>{recOn=false;$("mic").textContent="Диктовать";if(e.error==="not-allowed"||e.error==="service-not-allowed")$("kbdHint").textContent="Микрофон не разрешён в браузере. Можно печатать или диктовать с телефона.";};
+    try{rec.start();}catch(e){}
+  };
 }
 bar();
 }
