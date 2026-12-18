@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Intense: практическое задание</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080E0B;--card:#16241E;--card2:#1d2f27;--gold:#C9AE7C;--ink:#EDE8DC;--mut:#B4BDB6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:36px}
+.logo{height:28px;width:auto}
+.tag{color:var(--mut);font-size:14px}
+h1{font-weight:600;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 16px;max-width:18ch}
+h1 span{color:var(--gold);display:block}
+h2{font-weight:600;font-size:22px;line-height:1.2;margin:0 0 12px}
+.lead{color:var(--mut);font-size:17px;max-width:62ch;margin:0 0 28px}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.card{background:var(--card);border-radius:18px;padding:22px}
+.card p{margin:0 0 10px;color:var(--mut)}
+.card b{color:var(--ink);font-weight:600}
+ol.how{margin:0;padding-left:20px;color:var(--mut)}
+ol.how li{margin-bottom:8px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+textarea{width:100%;font:16px Onest,sans-serif;color:var(--ink);background:var(--card2);border:0;border-radius:12px;padding:13px 14px;resize:vertical;min-height:96px}
+textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:600 16px Onest,sans-serif;min-height:46px;padding:0 20px;border-radius:12px;border:0;cursor:pointer;background:var(--card2);color:var(--ink)}
+button.go{background:var(--gold);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#game{display:none}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.top h2{margin:0}
+.steps{display:flex;gap:6px;margin:0 0 16px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--card2)}
+.steps i.on{background:var(--mut)}
+#chat{display:flex;flex-direction:column;gap:12px;min-height:44vh;max-height:60vh;overflow-y:auto;padding:20px;background:var(--card);border-radius:18px}
+.msg{max-width:82%;padding:12px 15px;border-radius:16px;white-space:pre-wrap}
+.e{background:var(--card2);align-self:flex-start;border-bottom-left-radius:4px}
+.c{background:#24382f;align-self:flex-end;border-bottom-right-radius:4px}
+.who{display:block;font-size:13px;color:var(--gold);margin-bottom:2px}
+.c .who{color:var(--mut)}
+.note{align-self:center;font-size:14px;color:var(--mut);text-align:center}
+.hint{font-size:14px;color:var(--mut);margin:8px 0 0}
+#doneBox{display:none;margin-top:16px}
+.side{display:grid;gap:16px;align-content:start}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img class="logo" src="logo.svg" alt="intense"><span class="tag">Практическое задание</span></header>
+
+<section id="intro">
+  <h1>Одна встреча, восемь реплик.<span>Покажите, как вы продаёте.</span></h1>
+  <p class="lead">Короткая ролевая игра, 10–12 минут. Вы приходите на встречу к клиенту, он говорит, вы отвечаете своими словами, как в жизни. Правильных шаблонов нет: важно, как вы ведёте разговор.</p>
+  <div class="grid">
+    <div class="card">
+      <h2>Вводные</h2>
+      <p>Вы продаёте <b>«Зерно»</b>: кофе для офисов по подписке (аппарат, зерно, обслуживание), от 90 000 тг в месяц за офис до 50 человек.</p>
+      <p>Ремонт за 24 часа или подменный аппарат. Пробный период 2 недели бесплатно. Скидка 10% при договоре на год. Есть приложение со статистикой расхода, выгрузки в 1С нет. Доработки продукта продавец обещать не может: продаём только то, что есть.</p>
+      <p>Вы пришли на короткую встречу к <b>Ержану</b>, операционному директору «Транзит Логистик» (120 человек, 2 офиса в Алматы). Встречу устроил общий знакомый Данияр.</p>
+      <p><b>Ваша цель:</b> договориться о следующем шаге.</p>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2>Как это устроено</h2>
+        <ol class="how">
+          <li>Прочитайте вводные, на это есть минута.</li>
+          <li>Ержан скажет первую фразу. Отвечайте коротко, как на живой встрече.</li>
+          <li>После восьмой реплики задание закончится, ответы получит команда Intense.</li>
+          <li>Ссылка личная и работает один раз.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <p id="hello">Проверяем ссылку…</p>
+        <div class="row" style="margin-top:14px"><button id="start" class="go" disabled>Поехали</button></div>
+        <p class="hint" id="avail"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="game">
+  <div class="top"><h2>Встреча с Ержаном</h2><span id="stepTxt" class="hint" style="margin:0">Реплика 0 из 8</span></div>
+  <div class="steps" id="steps"></div>
+  <div id="chat" aria-live="polite"></div>
+  <div id="inputBox" style="margin-top:16px">
+    <label for="inp">Ваш ответ</label>
+    <textarea id="inp" disabled maxlength="1500" placeholder="Что вы скажете Ержану"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button id="send" disabled>Ответить</button>
+      <button id="finish" disabled>Завершить</button>
+    </div>
+    <p class="hint">Ctrl+Enter отправляет ответ.</p>
+  </div>
+  <div class="card" id="doneBox"><div id="done"></div></div>
+</section>
+</div>
+<script src="config.js"></script>
+<script>
+{
+const LINES=[
+"Слушаю. У меня пять минут, говорите",
+"У нас уже есть поставщик, всё нормально",
+"Ну, ломался пару раз, неделю чинили, люди ворчали. Но это мелочи",
+"А чем вы лучше? Только конкретно",
+"180 тысяч в месяц за два офиса? Дороговато. Нам другие предлагали почти на 30 тысяч дешевле",
+"Решаю не только я. Финдиректор будет смотреть на деньги, а HR вообще про своё",
+"Давайте так: поставьте бесплатно на три месяца и сделайте, чтобы расход кофе выгружался в нашу 1С для бухгалтерии. Тогда подумаем",
+"Ладно, мне пора бежать. Что дальше?"];
+const ERR={bad_link:"Ссылка недействительна. Попросите у команды Intense новую.",used:"Задание по этой ссылке уже пройдено. Спасибо!",expired:"Срок ссылки истёк. Попросите у команды Intense новую.",daily_limit:"Сегодня задание временно недоступно. Попробуйте завтра или напишите команде Intense.",not_started:"Обновите страницу и начните заново.",server_error:"Ошибка на сервере. Попробуйте ещё раз через минуту."};
+const $=id=>document.getElementById(id);
+const chat=$("chat"),inp=$("inp");
+const code=(new URLSearchParams(location.search).get("c")||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const KEY="intense_run_"+code;
+let st={step:-1,log:[],extra:0,busy:false,done:false},name="";
+$("steps").innerHTML=LINES.map(()=>"<i></i>").join("");
+
+async function api(action,data){
+  const r=await fetch(window.INTENSE_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action,c:code},data||{}))});
+  const j=await r.json();
+  if(!j.ok)throw {code:j.error||"server_error"};
+  return j;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function bar(){const k=Math.max(0,st.step+1);[...$("steps").children].forEach((x,i)=>x.classList.toggle("on",i<k));$("stepTxt").textContent="Реплика "+k+" из 8";}
+function add(cls,who,text){const d=document.createElement("div");d.className="msg "+cls;const w=document.createElement("span");w.className="who";w.textContent=who;d.append(w,document.createTextNode(text));chat.append(d);chat.scrollTop=chat.scrollHeight;}
+function note(t){const d=document.createElement("div");d.className="note";d.textContent=t;chat.append(d);chat.scrollTop=chat.scrollHeight;}
+function lock(b){st.busy=b;$("send").disabled=b||st.done;inp.disabled=b||st.done;$("finish").disabled=b||st.done||st.step<0;}
+function redraw(){chat.innerHTML="";st.log.forEach(m=>add(m.r==="e"?"e":"c",m.r==="e"?"Ержан":(name||"Вы"),m.t));bar();}
+function fail(c){$("hello").textContent=ERR[c]||ERR.server_error;$("start").disabled=true;}
+
+if(!code||!window.INTENSE_API||window.INTENSE_API.indexOf("http")!==0){fail("bad_link");}
+else{
+  try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&!s.done&&s.step>=0)st=Object.assign(s,{busy:false});}catch(e){}
+  $("hello").textContent=st.step>=0?"Вы уже начали задание. Нажмите «Продолжить».":"Ссылка личная и работает один раз. Когда будете готовы, нажмите «Поехали».";
+  $("start").textContent=st.step>=0?"Продолжить":"Поехали";
+  $("start").disabled=false;
+}
+
+$("start").onclick=async()=>{
+  $("start").disabled=true;$("avail").textContent="Подключаемся…";
+  try{const r=await api("start");name=r.name||"";}catch(e){$("avail").textContent="";return fail(e&&e.code);}
+  $("intro").style.display="none";$("game").style.display="block";window.scrollTo(0,0);
+  if(st.step<0){st={step:0,log:[{r:"e",t:LINES[0]}],extra:0,busy:false,done:false};save();}
+  redraw();lock(false);inp.focus();
+};
+
+async function send(){
+  const t=inp.value.trim().slice(0,1500);if(!t||st.busy||st.done||st.step<0)return;
+  inp.value="";add("c",name||"Вы",t);st.log.push({r:"c",t,k:st.step+1});save();
+  if(st.step>=7)return finishRun();
+  lock(true);
+  const next=st.step+1;
+  try{
+    const r=await api("reply",{step:st.step,extra:st.extra,log:st.log});
+    if(r.advance){st.step=next;st.extra=0;}else st.extra++;
+    add("e","Ержан",r.reply);st.log.push({r:"e",t:r.reply});
+  }catch(e){
+    if(e&&(e.code==="used"||e.code==="expired"||e.code==="bad_link")){note(ERR[e.code]);st.done=true;lock(true);return;}
+    st.step=next;st.extra=0;add("e","Ержан",LINES[next]);st.log.push({r:"e",t:LINES[next]});
+  }
+  save();bar();lock(false);inp.focus();
+}
+$("send").onclick=send;
+inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();send();}});
+$("finish").onclick=()=>{if(st.done||st.step<0)return;if(confirmFinish())finishRun();};
+function confirmFinish(){return st.step>=7||window.confirm("Завершить встречу досрочно? Продолжить будет нельзя.");}
+
+let sending=false;
+window.addEventListener("beforeunload",e=>{if(sending){e.preventDefault();e.returnValue="";}});
+async function finishRun(){
+  st.done=true;lock(true);save();note("Встреча окончена.");
+  $("inputBox").style.display="none";$("doneBox").style.display="block";
+  $("done").textContent="Спасибо! Сохраняем ответы, это займёт около минуты. Не закрывайте страницу…";
+  sending=true;
+  for(let i=0;i<3;i++){
+    try{await api("finish",{log:st.log});sending=false;
+      $("done").textContent="Спасибо! Задание завершено, ответы сохранены. Результаты команда Intense обсудит с вами на интервью.";
+      try{localStorage.removeItem(KEY);}catch(e){}return;}
+    catch(e){if(e&&e.code==="used"){break;}await new Promise(r=>setTimeout(r,3000));}
+  }
+  sending=false;
+  $("done").textContent="Спасибо! Задание завершено. Если команда Intense не получила ответы, мы свяжемся с вами.";
+}
+bar();
+}
+</script>
+</body>
+</html>
