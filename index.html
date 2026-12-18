@@ -137,7 +137,9 @@ function fail(c){$("hello").textContent=ERR[c]||ERR.server_error;$("start").disa
 
 if(!code||!window.INTENSE_API||window.INTENSE_API.indexOf("http")!==0){fail("bad_link");}
 else{
-  try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&!s.done&&s.step>=0)st=Object.assign(s,{busy:false});}catch(e){}
+  let pending=null;
+  try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.step>=0){if(s.done)pending=s;else st=Object.assign(s,{busy:false});}}catch(e){}
+  if(pending){st=pending;$("intro").style.display="none";$("game").style.display="block";redraw();finishRun();}
   $("hello").textContent=st.step>=0?"Вы уже начали задание. Нажмите «Продолжить».":"Ссылка личная и работает один раз. Когда будете готовы, нажмите «Поехали».";
   $("start").textContent=st.step>=0?"Продолжить":"Поехали";
   $("start").disabled=false;
